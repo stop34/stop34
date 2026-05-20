@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stop 34 · Elevated shoreline apparel for lake days, bonfires, and summers you never want to end. Rooted in Great Lakes culture. Coming Summer 2026.">
+  <title>stop34 · Shoreline Soul</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /*
+      COLOR SYSTEM — Stop 34 v3
+      ─────────────────────────────────────────────────────
+      Philosophy: A sunny Great Lakes afternoon, not a dark evening.
+      Pulled directly from reference photos:
+        - Aerial sunset over Lake Michigan: golden sky, teal water, sandy beach
+        - Duneland Beach sign: lush greens, warm neutrals, vivid blue water
+        - Dune grass path: sand, dune grass, brilliant lake blue horizon
+
+      Site flow (light → color → deep):
+        Hero      — warm sandy linen, sun glow from upper right
+        Manifesto — warm white, open and airy
+        Pillars   — Great Lakes blue (the water, bold and alive)
+        Mission   — deep navy (one quiet, grounded moment)
+        Footer    — deep navy
+      ─────────────────────────────────────────────────────
+    */
+    :root {
+      /* Sandy warmth — the beach and dune */
+      --sand:         #f2e8d0;   /* Hero background, warm linen-sand */
+      --sand-mid:     #e8d8b8;   /* Slightly deeper sand */
+      --sand-deep:    #d8c49a;   /* Borders, dividers on light */
+      --warm-white:   #faf5eb;   /* Manifesto section bg */
+
+      /* Great Lakes blue — the water, vivid and alive */
+      --lake:         #3a8fb5;   /* Primary blue — Lake Michigan teal */
+      --lake-deep:    #2a7098;   /* Deeper water / hover */
+      --lake-light:   #6ab4d0;   /* Sky reflection, light accent */
+      --lake-pale:    #ddeef5;   /* Very light blue tint */
+
+      /* Warm amber — golden hour, the brand soul */
+      --amber:        #d4872a;   /* Primary amber accent */
+      --amber-light:  #e8a040;   /* Hover state */
+      --amber-gold:   #e8c040;   /* Bright golden-yellow (the sun) */
+
+      /* Dune grass / forest — nature nod */
+      --dune:         #7a9248;   /* Dune grass, earthy green */
+      --forest:       #2a3d2e;   /* Dark muted green — pillars section */
+
+      /* Deep navy — text and footer only */
+      --navy:         #1a3048;   /* Primary dark text */
+      --navy-deep:    #0f1e30;   /* Darkest, footer */
+
+      /* Text */
+      --text-dark:    #1a3048;
+      --text-mid:     rgba(26, 48, 72, 0.62);
+      --text-light:   #f0e8d4;
+      --text-muted:   rgba(240, 232, 212, 0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────── */
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      padding: max(14vh, 5rem) 1.5rem 6rem;
+
+      /* Mobile/no-video fallback — sandy linen gradient */
+      background: linear-gradient(
+        175deg,
+        #faf4e8  0%,
+        #f5ecda  20%,
+        #f0e4c8  45%,
+        #ecd8b4  70%,
+        #e4cc9e  100%
+      );
+    }
+
+    /* Video background */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* Golden-hour warm vignette — amber from bottom, slight dark from top edges */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(15, 25, 40, 0.28) 0%,
+          rgba(15, 25, 40, 0.10) 35%,
+          rgba(180, 100, 20, 0.12) 70%,
+          rgba(140, 70, 10, 0.38) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* Analog film grain — sits above video, below overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 300px 300px;
+    }
+
+    /* Sun glow removed — video has its own golden-hour light */
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 640px;
+      width: 100%;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5.5rem, 14vw, 10rem);
+      font-weight: 900;
+      line-height: 0.88;
+      color: #f8f4ec;
+      letter-spacing: -0.025em;
+    }
+
+    .gold-rule {
+      width: 64px;
+      height: 2px;
+      background: var(--amber-light);
+      margin: 2.75rem auto;
+      opacity: 1;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      opacity: 1;
+      letter-spacing: 0.01em;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ─── EMAIL FORM ────────────────────────────────────── */
+
+    /*
+      TO CONNECT AN EMAIL BACKEND:
+
+      Formspree (easiest): Set action="https://formspree.io/f/YOUR_ID"
+        and remove the JS handler.
+
+      Klaviyo (recommended for e-commerce):
+        POST to https://a.klaviyo.com/client/subscriptions/?company_id=YOUR_PUBLIC_KEY
+
+      Mailchimp: Set form action to your Mailchimp POST URL,
+        rename input name="EMAIL". Remove JS handler.
+    */
+    .email-form {
+      display: flex;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto 1.75rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .email-form:focus-within {
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+    }
+
+    .email-form input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 1.2rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+
+    .email-form input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .email-form button {
+      background: var(--lake);
+      border: none;
+      padding: 1.2rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .email-form button:hover {
+      background: var(--lake-deep);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .success-msg {
+      display: none;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #f8f4ec;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .launch-badge {
+      margin-top: 5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .launch-badge::before,
+    .launch-badge::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .launch-badge span {
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .scroll-hint span {
+      font-size: 0.52rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.35; transform: scaleY(0.85) translateY(0); }
+      50%       { opacity: 1;    transform: scaleY(1.1)  translateY(3px); }
+    }
+
+    /* ─── MANIFESTO ─────────────────────────────────────── */
+
+    .manifesto {
+      background: var(--warm-white);
+      padding: 9rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--sand-deep);
+    }
+
+    .manifesto-inner { max-width: 600px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--lake);
+      margin-bottom: 2.25rem;
+    }
+
+    .manifesto h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 2.25rem;
+    }
+
+    .manifesto-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--amber);
+      margin: 0 auto 2.25rem;
+      opacity: 0.6;
+    }
+
+    .manifesto p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+    }
+
+    .manifesto-p2 {
+      margin-top: 1.5rem;
+    }
+
+    /* ─── PILLARS — Sandy Warm ───────────────────────────── */
+
+    .pillars {
+      background: var(--sand);
+      padding: 9rem 2rem;
+      border-top: 1px solid var(--sand-deep);
+    }
+
+    .pillars-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .pillars .section-label {
+      color: var(--lake);
+    }
+
+    .pillars-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 0;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 3px;
+      margin-top: 3.5rem;
+    }
+
+    .pillar {
+      padding: 2.75rem 2rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-top: 2px solid var(--amber);
+      text-align: left;
+    }
+
+    .pillar-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-desc {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: var(--navy);
+    }
+
+    /* ─── MISSION ────────────────────────────────────────── */
+
+    .mission {
+      background: var(--navy);
+      padding: 9rem 2rem;
+      text-align: center;
+    }
+
+    .mission-inner { max-width: 580px; margin: 0 auto; }
+
+    .mission .gold-rule {
+      background: var(--amber);
+      opacity: 0.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .mission blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      line-height: 1.4;
+      color: var(--text-light);
+      margin-bottom: 2.25rem;
+      opacity: 0.88;
+    }
+
+    .mission p {
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+
+    footer {
+      background: var(--navy-deep);
+      padding: 5rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(212, 135, 42, 0.2);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(240, 232, 212, 0.45);
+      margin-bottom: 2.75rem;
+    }
+
+    .social-follow {
+      margin-bottom: 3rem;
+    }
+
+    .social-follow p {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(240, 232, 212, 0.35);
+      margin-bottom: 1.5rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid rgba(240, 232, 212, 0.2);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240, 232, 212, 0.75);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber-light);
+      background: rgba(212, 135, 42, 0.08);
+    }
+
+    .social-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .footer-email-link {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: rgba(240, 232, 212, 0.25);
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color 0.2s;
+    }
+
+    .footer-email-link:hover { color: rgba(240, 232, 212, 0.6); }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: rgba(240, 232, 212, 0.18);
+    }
+
+    /* ─── BOTTOM CTA ─────────────────────────────────────── */
+
+    .signup-cta {
+      background: var(--sand);
+      padding: 9rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--sand-deep);
+    }
+
+    .signup-cta-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .signup-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .signup-cta p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+      margin-bottom: 2.5rem;
+    }
+
+    .signup-cta .email-form {
+      border-color: rgba(26, 48, 72, 0.2);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .signup-cta .email-form input[type="email"] {
+      color: var(--navy);
+    }
+
+    .signup-cta .email-form input::placeholder {
+      color: rgba(26, 48, 72, 0.35);
+    }
+
+    .signup-cta .email-form:focus-within {
+      border-color: var(--lake);
+      box-shadow: 0 0 0 4px rgba(58, 143, 181, 0.14);
+    }
+
+    .signup-cta .form-note {
+      color: rgba(26, 48, 72, 0.4);
+      margin-top: 1rem;
+    }
+
+    .signup-cta .success-msg {
+      color: var(--navy);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+
+    @media (max-width: 600px) {
+      .email-form {
+        flex-direction: column;
+      }
+      .email-form button {
+        padding: 1rem;
+        width: 100%;
+      }
+      .pillar { text-align: center; }
+      .manifesto { padding: 6rem 1.5rem; }
+      .pillars  { padding: 6rem 1.5rem; }
+      .mission  { padding: 6rem 1.5rem; }
+      footer    { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/35133017/14883646_1920_1080_30fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+
+      <p class="eyebrow">The Good Old Days</p>
+
+      <h1 class="brand-name">stop34</h1>
+
+      <div class="gold-rule"></div>
+
+      <p class="tagline">Everyday apparel inspired by life near the water.</p>
+
+      <form class="email-form" id="waitlistForm" onsubmit="handleSubmit(event)">
+        <input
+          type="email"
+          name="email"
+          placeholder="Your email address"
+          required
+          autocomplete="email"
+          aria-label="Email address"
+        >
+        <button type="submit">Join the Waitlist</button>
+      </form>
+
+      <p class="form-note" id="formNote">Be first to know &nbsp;·&nbsp; No spam, ever.</p>
+      <p class="success-msg" id="successMsg">You're on the list. The water is calling.</p>
+
+      <div class="launch-badge">
+        <span>Coming Summer 2026 &nbsp;·&nbsp; Great Lakes</span>
+      </div>
+
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── MANIFESTO ──────────────────────────────────── -->
+  <section class="manifesto">
+    <div class="manifesto-inner">
+      <p class="section-label">The Brand</p>
+      <h2>The world got loud.<br>The water never did.</h2>
+      <div class="manifesto-divider"></div>
+      <p>
+        Stop 34 was built for people who feel most like themselves near the shoreline - sunrise coffee, lake days, bonfires, and long sunsets where some of life's best memories are made.
+      </p>
+      <p class="manifesto-p2">
+        Inspired by Great Lakes culture and simpler times, we create everyday apparel meant to stay with you for years, not seasons.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── MISSION ────────────────────────────────────── -->
+  <section class="mission">
+    <div class="mission-inner">
+      <div class="gold-rule"></div>
+      <blockquote>
+        "You cannot have nostalgia for a place that no longer exists."
+      </blockquote>
+      <p>
+        A portion of every Stop 34 purchase supports Great Lakes conservation
+        and shoreline restoration, protecting the places that shape the memories.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── BOTTOM CTA ───────────────────────────────────── -->
+  <section class="signup-cta">
+    <div class="signup-cta-inner">
+      <h2>Be the first to know<br>when we launch.</h2>
+      <p>Drop your email and we'll reach out before anyone else.<br>No spam. Ever.</p>
+      <form class="email-form" id="waitlistFormBottom" onsubmit="handleSubmitBottom(event)">
+        <input
+          type="email"
+          name="email"
+          placeholder="Your email address"
+          required
+          autocomplete="email"
+          aria-label="Email address"
+        >
+        <button type="submit">Join the Waitlist</button>
+      </form>
+      <p class="form-note success-msg" id="successMsgBottom" style="display:none;">You're on the list. The water is calling.</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer>
+    <p class="footer-brand">stop34</p>
+    <p class="footer-tag">Shoreline Soul</p>
+
+    <div class="social-follow">
+      <p>Follow the journey</p>
+      <div class="social-buttons">
+        <a href="https://www.instagram.com/stop34co" class="social-btn" target="_blank" rel="noopener" aria-label="Follow on Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/stop34co" class="social-btn" target="_blank" rel="noopener" aria-label="Follow on Facebook">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+
+    <a href="mailto:hello@stop34.com" class="footer-email-link">hello@stop34.com</a>
+    <p class="footer-copy">&copy; 2026 Stop 34 &nbsp;·&nbsp; Great Lakes, USA.</p>
+  </footer>
+
+  <script>
+    async function submitToKlaviyo(email) {
+      try {
+        const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=UTmHeF', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'revision': '2023-12-15'
+          },
+          body: JSON.stringify({
+            data: {
+              type: 'subscription',
+              attributes: {
+                profile: {
+                  data: {
+                    type: 'profile',
+                    attributes: { email }
+                  }
+                }
+              },
+              relationships: {
+                list: {
+                  data: {
+                    type: 'list',
+                    id: 'QUVaqi'
+                  }
+                }
+              }
+            }
+          })
+        });
+        if (!res.ok) {
+          const detail = await res.text();
+          console.error('Klaviyo rejected the request:', res.status, detail);
+        }
+      } catch (err) {
+        console.error('Klaviyo network error:', err);
+      }
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const form  = document.getElementById('waitlistForm');
+      const email = form.querySelector('input[type="email"]').value;
+      await submitToKlaviyo(email);
+      form.style.display = 'none';
+      document.getElementById('formNote').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+
+    async function handleSubmitBottom(e) {
+      e.preventDefault();
+      const form  = document.getElementById('waitlistFormBottom');
+      const email = form.querySelector('input[type="email"]').value;
+      await submitToKlaviyo(email);
+      form.style.display = 'none';
+      document.getElementById('successMsgBottom').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
