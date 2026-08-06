@@ -1,0 +1,7 @@
+.vercel
+.env*.local
+.claude/
+dist/
+mockups/
+site-mockup/
+build_tracker.py
